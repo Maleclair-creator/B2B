@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Малеклер — кондитерский цех для B2B</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green: #1F4D3A;
+      --green-dark: #143327;
+      --black: #1C1C1C;
+      --cream: #F6F2EC;
+      --white: #FFFFFF;
+      --muted: #6B6B6B;
+      --line: #E5DDD3;
+      --berry: #C94F4F;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 100%; min-height: 100%; overflow-x: hidden; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--cream);
+      color: var(--black);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+    /* Шапка */
+    header {
+      background: var(--green);
+      padding: 18px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      position: relative;
+      z-index: 50;
+      width: 100%;
+    }
+    header .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: var(--white);
+      flex-shrink: 0;
+    }
+    .logo-mark {
+      width: 46px;
+      height: 46px;
+      background: var(--white);
+      color: var(--green);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 800;
+      font-size: 1.55rem;
+      flex-shrink: 0;
+    }
+    .logo-text {
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      font-size: 1.2rem;
+      line-height: 1.15;
+      display: block;
+      color: var(--white);
+    }
+    .logo-sub {
+      display: block;
+      font-size: 0.68rem;
+      letter-spacing: 1.8px;
+      font-weight: 500;
+      color: #BFD6C9;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .header-contacts {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+      text-align: right;
+      max-width: 100%;
+    }
+    .phone {
+      font-weight: 700;
+      color: var(--white);
+      text-decoration: none;
+      font-size: 1.05rem;
+      white-space: nowrap;
+      line-height: 1.3;
+    }
+    .phone:hover { text-decoration: underline; }
+    .email {
+      font-weight: 500;
+      color: #BFD6C9;
+      text-decoration: none;
+      font-size: 0.88rem;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+      line-height: 1.3;
+    }
+    .email:hover { color: var(--white); text-decoration: underline; }
+
+    /* HERO */
+    .hero {
+      width: 100%;
+      background: var(--white);
+      color: var(--black);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: stretch;
+      min-height: 600px;
+      width: 100%;
+    }
+    .hero-content {
+      padding: 84px 56px 84px max(24px, calc((100vw - 1180px) / 2 + 24px));
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.78rem;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 22px;
+      font-weight: 700;
+    }
+    .hero-eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: var(--green);
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 3.1rem;
+      line-height: 1.1;
+      font-weight: 800;
+      max-width: 600px;
+      margin-bottom: 22px;
+      color: var(--black);
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--green);
+    }
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 540px;
+      margin-bottom: 34px;
+    }
+
+    .hero-actions {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      max-width: 560px;
+    }
+
+    .hero-visual {
+      background: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 56px;
+      width: 100%;
+      height: 100%;
+    }
+    .hero-visual img {
+      width: 100%;
+      height: 100%;
+      max-height: 540px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--green);
+      color: var(--white);
+      padding: 15px 24px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      transition: all 0.2s;
+      border: 2px solid var(--green);
+      cursor: pointer;
+      text-align: center;
+      line-height: 1.2;
+    }
+    .btn:hover { background: var(--green-dark); border-color: var(--green-dark); transform: translateY(-1px); }
+    .btn-outline {
+      background: transparent;
+      color: var(--green-dark);
+      border: 2px solid var(--green);
+    }
+    .btn-outline:hover { background: var(--green); color: var(--white); }
+    .btn-dark {
+      background: var(--green);
+      color: var(--white);
+      border-color: var(--green);
+    }
+    .btn-dark:hover { background: var(--green-dark); }
+
+    /* Почему мы */
+    .benefits {
+      padding: 88px 0;
+      background: var(--green);
+      color: var(--white);
+    }
+    .benefits .section-kicker { color: #BFD6C9; }
+    .benefits .section-title { color: var(--white); }
+    .benefits .section-sub { color: #DDE9E2; }
+    .section-head { text-align: center; margin-bottom: 52px; }
+    .section-kicker {
+      display: inline-block;
+      font-size: 0.74rem;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: var(--green);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--black);
+      margin-bottom: 10px;
+    }
+    .section-sub {
+      color: var(--muted);
+      font-size: 1.02rem;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 22px;
+    }
+    .benefit-item {
+      background: rgba(255,255,255,0.08);
+      padding: 28px 24px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,0.18);
+      transition: transform 0.2s, background 0.2s;
+    }
+    .benefit-item:hover {
+      transform: translateY(-4px);
+      background: rgba(255,255,255,0.14);
+    }
+    .benefit-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--white);
+      color: var(--green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+    .benefit-icon svg { width: 22px; height: 22px; }
+    .benefit-item h3 {
+      color: var(--white);
+      margin-bottom: 8px;
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+    .benefit-item p { color: #DDE9E2; font-size: 0.93rem; }
+
+    /* О бренде */
+    .about { padding: 88px 0; background: var(--white); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 48px;
+      align-items: stretch;
+    }
+    .about-text { display: flex; flex-direction: column; justify-content: center; }
+    .about-text .section-head { text-align: left; margin-bottom: 24px; }
+    .about-text .section-sub { margin: 0; }
+    .about-text p { color: var(--muted); font-size: 1.02rem; margin-bottom: 16px; }
+    .about-sign {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      font-weight: 700;
+      color: var(--green-dark);
+      font-size: 1.05rem;
+    }
+    .about-sign span {
+      display: block;
+      font-weight: 500;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 2px;
+    }
+    .about-photo {
+      background: var(--cream);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      height: 100%;
+      min-height: 460px;
+      overflow: hidden;
+      padding: 0;
+    }
+    .about-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Каталог */
+    .products { padding: 88px 0; background: var(--cream); }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 26px;
+    }
+    .product-card {
+      background: var(--white);
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      transition: transform 0.25s, box-shadow 0.25s;
+      display: flex;
+      flex-direction: column;
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 36px rgba(31,77,58,0.12);
+    }
+    .product-image {
+      height: 260px;
+      background: var(--white);
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s;
+    }
+    .product-card:hover .product-image img { transform: scale(1.04); }
+    .product-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(255,255,255,0.95);
+      color: var(--green-dark);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      z-index: 2;
+    }
+    .product-info { padding: 24px; flex: 1; display: flex; flex-direction: column; }
+    .product-info h3 { font-size: 1.1rem; margin-bottom: 8px; font-weight: 700; }
+    .product-info .price {
+      font-weight: 700;
+      color: var(--berry);
+      margin-bottom: 10px;
+      font-size: 1rem;
+    }
+    .product-info .desc { color: var(--muted); font-size: 0.92rem; }
+
+    /* Объединённый блок: Как мы работаем + Гарантии */
+    .process {
+      padding: 88px 0;
+      background: var(--white);
+    }
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 22px;
+    }
+    .process-card {
+      background: var(--cream);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+    }
+    .process-num {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #C9D9D0;
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+    .process-card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+      color: var(--green-dark);
+    }
+    .process-card p {
+      color: var(--muted);
+      font-size: 0.93rem;
+      margin-bottom: 14px;
+    }
+    .process-guarantee {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px dashed #D9CFC2;
+      font-size: 0.86rem;
+      color: var(--green-dark);
+      font-weight: 600;
+    }
+    .process-guarantee span {
+      display: block;
+      font-weight: 500;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Форма */
+    .order-form { padding: 88px 0; background: var(--cream); }
+    .form-box {
+      max-width: 620px;
+      margin: 0 auto;
+      background: var(--white);
+      padding: 38px;
+      border-radius: 26px;
+      border: 1px solid var(--line);
+      box-shadow: 0 16px 40px rgba(31,77,58,0.08);
+    }
+    .form-box label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--green-dark);
+    }
+    .form-box input,
+    .form-box textarea {
+      width: 100%;
+      padding: 13px 15px;
+      border: 1px solid #D9CFC2;
+      border-radius: 12px;
+      font-size: 0.98rem;
+      margin-bottom: 16px;
+      font-family: inherit;
+      background: var(--cream);
+      color: var(--black);
+    }
+    .form-box input:focus,
+    .form-box textarea:focus { outline: none; border-color: var(--green); background: var(--white); }
+    .form-box textarea { resize: vertical; min-height: 90px; }
+    .form-box .btn { width: 100%; }
+
+    /* Контакты + карта */
+    .contacts-section {
+      padding: 88px 0;
+      background: var(--white);
+      border-top: 1px solid var(--line);
+    }
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 40px;
+      align-items: stretch;
+    }
+    .contacts-card {
+      background: var(--cream);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 34px;
+      box-shadow: 0 16px 40px rgba(31,77,58,0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .contacts-card .section-head { text-align: left; margin-bottom: 20px; }
+    .map-address {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--green-dark);
+      margin-bottom: 6px;
+    }
+    .map-hours {
+      font-weight: 600;
+      color: var(--black);
+      margin-bottom: 16px;
+    }
+    .contacts-list {
+      list-style: none;
+      margin-bottom: 24px;
+    }
+    .contacts-list li {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin-bottom: 8px;
+    }
+    .contacts-list a {
+      color: var(--green-dark);
+      font-weight: 700;
+      text-decoration: none;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+    .contacts-list a:hover { text-decoration: underline; }
+    .map-frame {
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--white);
+      min-height: 420px;
+      height: 100%;
+      box-shadow: 0 16px 40px rgba(31,77,58,0.08);
+    }
+    .map-frame iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 420px;
+      border: none;
+      display: block;
+    }
+
+    footer {
+      background: var(--green-dark);
+      color: #C9D9D0;
+      padding: 40px 0;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+    footer .footer-brand {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.4rem;
+      color: var(--white);
+      letter-spacing: 2px;
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+    footer a { color: var(--white); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    .footer-legal {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: #9FB8AB;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-content { padding: 64px 24px 32px; }
+      .hero-visual {
+        margin: 0 16px 24px;
+        padding: 8px;
+        min-height: 360px;
+        border-radius: 24px;
+      }
+      .hero h1 { font-size: 2.3rem; }
+      .about-grid { grid-template-columns: 1fr; gap: 32px; }
+      .about-text .section-head { text-align: center; }
+      .about-text .section-sub { margin: 0 auto; }
+      .about-text p { text-align: center; }
+      .about-sign { text-align: center; }
+      .about-photo { min-height: 320px; height: 320px; }
+      .contacts-grid { grid-template-columns: 1fr; }
+      .contacts-card .section-head { text-align: center; }
+      .contacts-card { text-align: center; }
+      .map-frame { min-height: 320px; }
+      .map-frame iframe { min-height: 320px; }
+    }
+
+    @media (max-width: 600px) {
+      .container { padding: 0 16px; }
+
+      header { padding: 14px 0; }
+      header .container {
+        flex-direction: row;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .logo { gap: 9px; }
+      .logo-mark { width: 36px; height: 36px; font-size: 1.25rem; }
+      .logo-text { font-size: 0.92rem; letter-spacing: 1.6px; }
+      .logo-sub { font-size: 0.54rem; letter-spacing: 1.1px; }
+
+      .header-contacts {
+        align-items: flex-end;
+        text-align: right;
+        gap: 3px;
+        padding-top: 2px;
+        flex-shrink: 0;
+      }
+      .phone { font-size: 0.8rem; white-space: nowrap; }
+      .email { font-size: 0.66rem; max-width: 155px; overflow-wrap: anywhere; }
+
+      .hero-content { padding: 44px 16px 24px; }
+      .hero-eyebrow { font-size: 0.7rem; letter-spacing: 1.8px; margin-bottom: 18px; }
+      .hero h1 { font-size: 2.2rem; line-height: 1.12; max-width: 100%; margin-bottom: 20px; }
+      .hero p { font-size: 1rem; line-height: 1.55; margin-bottom: 28px; }
+
+      .hero-actions {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        max-width: 100%;
+      }
+      .hero-actions .btn { width: 100%; padding: 14px 18px; font-size: 0.94rem; }
+
+      .hero-visual { margin: 0 12px 24px; padding: 6px; min-height: 320px; }
+      .hero-visual img { max-height: 460px; }
+
+      .benefits, .about, .products, .process, .order-form, .contacts-section {
+        padding: 56px 0;
+      }
+      .section-head { margin-bottom: 32px; }
+      .section-title { font-size: 1.6rem; }
+      .section-sub { font-size: 0.94rem; }
+      .form-box { padding: 22px; }
+      .contacts-card { padding: 24px; }
+      .map-frame { min-height: 280px; }
+      .map-frame iframe { min-height: 280px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <a href="#" class="logo">
+        <div class="logo-mark">М</div>
+        <div>
+          <span class="logo-text">МАЛЕКЛЕР</span>
+          <span class="logo-sub">кофе и десерты</span>
+        </div>
+      </a>
+
+      <div class="header-contacts">
+        <a href="tel:+79155232904" class="phone">+7 (915) 523-29-04</a>
+        <a href="mailto:maleclairkrd@yandex.ru" class="email">maleclairkrd@yandex.ru</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-grid">
+      <div class="hero-content">
+        <div class="hero-eyebrow">Кондитерский цех · B2B</div>
+        <h1>Авторские десерты <em>для вашего заведения</em></h1>
+        <p>Поставляем пирожные, макаронс, тарты и тарталетки кафе, ресторанам, кофейням и отелям. Собственное производство, стабильные поставки и вкус, который запоминают гости.</p>
+
+        <div class="hero-actions">
+          <a href="#order" class="btn">Стать партнёром</a>
+          <a href="price.pdf" download="Прайс_Малеклер.pdf" class="btn">Получить прайс-лист</a>
+          <a href="#about" class="btn">О нас</a>
+          <a href="#contacts" class="btn">Наши контакты</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <img src="images/box.jpg" alt="Десерты Малеклер" />
+      </div>
+    </div>
+  </section>
+
+  <section class="benefits">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">Почему мы</span>
+        <h2 class="section-title">Выгодно для вашего бизнеса</h2>
+        <p class="section-sub">Мы не просто печём десерты — мы помогаем заведению зарабатывать и удерживать гостей</p>
+      </div>
+      <div class="benefits-grid">
+        <div class="benefit-item">
+          <div class="benefit-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
+          </div>
+          <h3>Собственный цех</h3>
+          <p>Готовим на своей кухне и контролируем качество на каждом этапе</p>
+        </div>
+        <div class="benefit-item">
+          <div class="benefit-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          </div>
+          <h3>Стабильные поставки</h3>
+          <p>Привозим по графику, без срывов и задержек</p>
+        </div>
+        <div class="benefit-item">
+          <div class="benefit-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12V8H6a2 2 0 0 1-2-2c0-1.1.9-2 2-2h12v4"/><path d="M4 6v12a2 2 0 0 0 2 2h14v-4"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
+          </div>
+          <h3>Гибкие условия</h3>
+          <p>Индивидуальные цены и объёмы под формат вашего заведения</p>
+        </div>
+        <div class="benefit-item">
+          <div class="benefit-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <h3>Авторские рецепты</h3>
+          <p>Необычные сочетания вкусов, которых нет у конкурентов</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text">
+          <div class="section-head">
+            <span class="section-kicker">О бренде</span>
+            <h2 class="section-title">Малеклер — это про любовь к делу</h2>
+          </div>
+          <p>Меня зовут Анжелика Малина, я предприниматель и кондитер с 10-летним стажем. Работала в Белгороде, а теперь развиваю своё дело в Краснодаре.</p>
+          <p>Каждый десерт в «Малеклер» — это авторский рецепт, натуральные ингредиенты и внимание к деталям. Я лично слежу за качеством и вкусом, чтобы ваши гости возвращались снова.</p>
+          <div class="about-sign">
+            Анжелика Малина
+            <span>Основатель кондитерского цеха «Малеклер»</span>
+          </div>
+        </div>
+        <div class="about-photo">
+          <img src="images/upk.jpeg" alt="Упаковка Малеклер" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="products" id="catalog">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">Каталог</span>
+        <h2 class="section-title">Наши десерты</h2>
+        <p class="section-sub">Примеры позиций — полный ассортимент и оптовые цены обсудим индивидуально</p>
+      </div>
+      <div class="products-grid">
+
+        <div class="product-card">
+          <div class="product-image">
+            <span class="product-badge">Хит</span>
+            <img src="images/akt.jpeg" alt="Арахисово-карамельный тарт" />
+          </div>
+          <div class="product-info">
+            <h3>Арахисово-карамельный тарт</h3>
+            <div class="price">от 180 ₽ / шт (опт)</div>
+            <div class="desc">Песочно-миндальная основа, арахисовый ганаш с бананом и взбитой карамелью</div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-image">
+            <span class="product-badge">Авторский</span>
+            <img src="images/mp.jpg" alt="Макарон Prosecco-клубника" />
+          </div>
+          <div class="product-info">
+            <h3>Макарон Prosecco-клубника</h3>
+            <div class="price">от 120 ₽ / шт (опт)</div>
+            <div class="desc">Миндальные крышечки, ганаш на белом шоколаде с бурбонской ванилью и капелькой игристого, клубничная начинка</div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-image">
+            <span class="product-badge">Новинка</span>
+            <img src="images/fkt.jpeg" alt="Фундучно-кофейная тарталетка" />
+          </div>
+          <div class="product-info">
+            <h3>Фундучно-кофейная тарталетка</h3>
+            <div class="price">от 160 ₽ / шт (опт)</div>
+            <div class="desc">Шоколадно-миндальная основа, кофейный ганаш, вишнёвое компоте</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Объединённый блок: Как мы работаем + Гарантии -->
+  <section class="process">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">Сотрудничество и гарантии</span>
+        <h2 class="section-title">Как мы работаем и что гарантируем</h2>
+        <p class="section-sub">Три простых шага до десертов в вашей витрине — и обязательства, которые мы фиксируем</p>
+      </div>
+      <div class="process-grid">
+        <div class="process-card">
+          <div class="process-num">01</div>
+          <h3>Заявка и дегустация</h3>
+          <p>Обсуждаем ассортимент и объёмы, при необходимости проводим дегустацию.</p>
+          <div class="process-guarantee">
+            Свежесть
+            <span>Готовим под заказ, доставляем в день производства, не замораживаем.</span>
+          </div>
+        </div>
+
+        <div class="process-card">
+          <div class="process-num">02</div>
+          <h3>Согласование условий</h3>
+          <p>Фиксируем цены, график поставок и упаковку под ваш бренд.</p>
+          <div class="process-guarantee">
+            Сроки и возврат
+            <span>График — в договоре. Если качество не устроило, заменим партию или вернём деньги.</span>
+          </div>
+        </div>
+
+        <div class="process-card">
+          <div class="process-num">03</div>
+          <h3>Регулярные поставки</h3>
+          <p>Привозим свежие десерты по графику — вы только принимаете и продаёте.</p>
+          <div class="process-guarantee">
+            Документы
+            <span>Работаем официально: договор, чеки, накладные, декларации соответствия.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="order-form" id="order">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">Партнёрство</span>
+        <h2 class="section-title">Стать партнёром</h2>
+        <p class="section-sub">Оставьте заявку — пришлём прайс и обсудим условия</p>
+      </div>
+      <div class="form-box">
+        <form id="leadForm">
+          <label for="name">Ваше имя</label>
+          <input type="text" id="name" placeholder="Как к вам обращаться?" required />
+
+          <label for="company">Название заведения</label>
+          <input type="text" id="company" placeholder="Кафе / ресторан / кофейня" required />
+
+          <label for="phoneInput">Телефон или Telegram</label>
+          <input type="text" id="phoneInput" placeholder="+7 (___) ___-__-__ или @username" required />
+
+          <label for="volume">Примерный объём</label>
+          <input type="text" id="volume" placeholder="Например: 50–100 шт в неделю" />
+
+          <label for="wish">Комментарий</label>
+          <textarea id="wish" placeholder="Что интересует, сроки, особые условия"></textarea>
+
+          <button type="submit" class="btn btn-dark">Отправить заявку</button>
+        </form>
+        <p id="formStatus" style="margin-top:14px; text-align:center; font-size:0.92rem;"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contacts-section" id="contacts">
+    <div class="container">
+      <div class="contacts-grid">
+        <div class="contacts-card">
+          <div class="section-head">
+            <span class="section-kicker">Наши контакты</span>
+            <h2 class="section-title">Свяжитесь с нами</h2>
+          </div>
+          <div class="map-address">Краснодар, ул. Садовая, 161/1</div>
+          <div class="map-hours">Часы работы: ежедневно 08:00–21:00</div>
+          <ul class="contacts-list">
+            <li>Телефон: <a href="tel:+79155232904">+7 (915) 523-29-04</a></li>
+            <li>Почта: <a href="mailto:maleclairkrd@yandex.ru">maleclairkrd@yandex.ru</a></li>
+            <li>Telegram: <a href="https://t.me/linalika" target="_blank" rel="noopener">@linalika</a></li>
+          </ul>
+          <a href="https://yandex.ru/maps/35/krasnodar/?ll=38.994584%2C45.042004&mode=poi&poi%5Bpoint%5D=38.994416%2C45.042300&poi%5Buri%5D=ymapsbm1%3A%2F%2Forg%3Foid%3D136491962525&z=18.09" target="_blank" rel="noopener" class="btn btn-dark">Открыть в Яндекс.Картах</a>
+        </div>
+
+        <div class="map-frame">
+          <iframe
+            src="https://yandex.ru/map-widget/v1/?ll=38.994584%2C45.042004&mode=poi&poi%5Bpoint%5D=38.994416%2C45.042300&poi%5Buri%5D=ymapsbm1%3A%2F%2Forg%3Foid%3D136491962525&z=18.09"
+            width="100%"
+            height="100%"
+            frameborder="0"
+            allowfullscreen="true"
+            loading="lazy">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-brand">МАЛЕКЛЕР</div>
+      <p>
+        Кондитерский цех · Краснодар, Садовая 161/1 ·
+        <a href="tel:+79155232904">+7 (915) 523-29-04</a> ·
+        <a href="mailto:maleclairkrd@yandex.ru">maleclairkrd@yandex.ru</a> ·
+        <a href="https://t.me/linalika" target="_blank" rel="noopener">@linalika</a>
+      </p>
+      <div class="footer-legal">
+        ИП Малина Анжелика Ивановна
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const TELEGRAM_BOT_TOKEN = "ВСТАВЬ_ТОКЕН_БОТА";
+    const TELEGRAM_CHAT_ID = "ВСТАВЬ_CHAT_ID";
+
+    const form = document.getElementById("leadForm");
+    const status = document.getElementById("formStatus");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value;
+      const company = document.getElementById("company").value;
+      const phone = document.getElementById("phoneInput").value;
+      const volume = document.getElementById("volume").value;
+      const wish = document.getElementById("wish").value;
+
+      if (TELEGRAM_BOT_TOKEN.includes("ВСТАВЬ") || TELEGRAM_CHAT_ID.includes("ВСТАВЬ")) {
+        status.textContent = "Форма готова, но бот ещё не подключён (нужно вставить токен и chat_id в код).";
+        status.style.color = "#C94F4F";
+        return;
+      }
+
+      const text =
+        `🍰 Новая B2B-заявка с сайта Малеклер\n` +
+        `Имя: ${name}\n` +
+        `Заведение: ${company}\n` +
+        `Контакт: ${phone}\n` +
+        `Объём: ${volume || "не указан"}\n` +
+        `Комментарий: ${wish || "не указан"}`;
+
+      status.textContent = "Отправляем...";
+
+      try {
+        const res = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            chat_id: TELEGRAM_CHAT_ID,
+            text: text,
+            parse_mode: "HTML",
+          }),
+        });
+
+        if (!res.ok) throw new Error("Ошибка Telegram");
+
+        status.textContent = "Заявка отправлена! Мы свяжемся с вами.";
+        status.style.color = "#1F4D3A";
+        form.reset();
+      } catch (err) {
+        status.textContent = "Не удалось отправить. Позвоните нам или напишите в Telegram.";
+        status.style.color = "#C94F4F";
+      }
+    });
+  </script>
+
+</body>
+</html>
